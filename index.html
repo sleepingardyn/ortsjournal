@@ -56,12 +56,23 @@ img.miss{background:var(--soft)}
 #mtop *{pointer-events:none}#mtop button,#mtop input,#fchips{pointer-events:auto}
 #mtop .mrow{display:flex;align-items:center;gap:10px;max-width:900px;margin:0 auto}
 #mtop h1{flex:1;font-size:clamp(26px,7.5vw,36px);white-space:nowrap}
+#qres{position:absolute;left:0;right:0;top:56px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px #0003;max-height:60vh;overflow:auto;z-index:4;padding:6px}
+#qres .h{font-size:12px;font-weight:700;color:var(--mute);padding:8px 10px 4px}#qres button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:12px}#qres button:hover,#qres button:focus-visible{background:var(--soft)}
+#qres .th{width:40px;height:40px;border-radius:10px;font-size:15px}#qres .ic{width:40px;height:40px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}
+#mhint{position:absolute;left:calc(50% - 32px);top:44%;transform:translate(-50%,-50%);background:var(--card);border-radius:18px;box-shadow:0 8px 24px #0003;padding:14px 16px;width:min(calc(100% - 110px),320px);text-align:center;pointer-events:auto}
+#mhint p{margin:0 0 10px}
+.secnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 6px;padding:0 18px 4px;position:sticky;top:-10px;background:var(--card);z-index:1}.secnav .chip{flex:none}
+.cardrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 4px;scrollbar-width:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.facts div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px}.facts span{display:block;font-size:12px;color:var(--mute)}.facts b{font-size:17px}
+.wx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}.wx div{background:var(--bg);border-radius:12px;padding:8px 2px}.wx i{font-style:normal;font-size:22px;display:block}
+.clim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.clim div{border-radius:12px;padding:8px 4px;text-align:center;background:var(--bg);border-top:4px solid var(--line)}.clim div.good{border-top-color:#3f9d6a}.clim div.ok{border-top-color:#d6a73a}.clim div.bad{border-top-color:#c9584f}.clim b{display:block;font-size:17px}
+.hol{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.hol .d{width:52px;flex:none;text-align:center;background:var(--soft);border-radius:12px;padding:4px 0;font-size:12px}.hol .d b{display:block;font-size:20px}
 #q{width:100%;min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px 14px;font-size:16px;margin:10px 0 8px}
 #fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}#fchips .chip{flex:none}
 .fab{width:48px;height:48px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:26px;box-shadow:0 4px 14px #0003}
 #mctl{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom) + 120px);display:grid;gap:8px}
 #mctl button{width:46px;height:46px;border-radius:14px;background:var(--card);box-shadow:0 2px 10px #0002;font-size:20px;font-weight:700}
-#cloud{position:absolute;left:14px;bottom:calc(env(safe-area-inset-bottom) + 104px);font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:10px;padding:4px 10px;max-width:60%;text-align:left}
+#cloud{position:absolute;left:14px;bottom:calc(env(safe-area-inset-bottom) + 104px);font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:10px;padding:4px 10px;max-width:46%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cloud.act{color:var(--onacc);background:var(--acc);font-size:14px;padding:8px 14px;font-weight:500}
 #cross{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-44px 0 0 -22px;display:none;pointer-events:none}
 #pick{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 120px);transform:translateX(-50%);display:none;gap:8px;background:var(--card);padding:10px;border-radius:18px;box-shadow:0 6px 20px #0003;align-items:center;flex-wrap:wrap;justify-content:center;width:min(92%,420px)}
@@ -84,9 +95,10 @@ img.miss{background:var(--soft)}
   <div id="map"></div><div id="pins"></div>
   <svg id="cross" viewBox="0 0 44 44"><path d="M22 42C22 42 6 26 6 16a16 16 0 0 1 32 0c0 10-16 26-16 26z" fill="var(--rose)" stroke="#fff" stroke-width="3"/><circle cx="22" cy="16" r="5" fill="#fff"/></svg>
   <div id="mtop"><div class="mrow"><h1>Meine Orte</h1><button class="chip" id="discb" style="min-height:44px;font-weight:500">✨ Entdecken</button><button class="fab" id="add" aria-label="Ort hinzufügen">+</button></div>
-    <div style="max-width:900px;margin:0 auto"><input id="q" type="search" placeholder="Orte, Tags, Notizen suchen" autocomplete="off"><div id="fchips"></div></div></div>
-  <div id="mctl"><button id="zme" aria-label="Mein Standort">◎</button><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zfit" aria-label="Alle Orte zeigen">⤢</button></div>
+    <div style="max-width:900px;margin:0 auto"><div style="position:relative"><input id="q" type="search" placeholder="Suchen: Ort, Adresse, Café … oder Google-Maps-Link" autocomplete="off"><div id="qres" hidden></div></div><div id="fchips"></div></div></div>
+  <div id="mctl"><button id="zinfo" aria-label="Infos zur Gegend">ℹ︎</button><button id="zme" aria-label="Mein Standort">◎</button><button id="zin" aria-label="Hineinzoomen">+</button><button id="zout" aria-label="Herauszoomen">−</button><button id="zfit" aria-label="Alle Orte zeigen">⤢</button></div>
   <button id="cloud"></button>
+  <div id="mhint" hidden></div>
   <div id="dbar"><div class="dk" id="dkinds"></div><div id="dlist"></div></div>
   <div id="pick"><input id="psq" type="search" placeholder="Ort oder Adresse suchen" autocomplete="off"><div id="psr"></div><p>Oder Karte verschieben, bis die Nadel auf dem Ort steht</p><button class="btn ghost" id="pno">Abbrechen</button><button class="btn" id="pok">Hier speichern</button></div>
 </section>
@@ -347,15 +359,31 @@ function styleFor(){const dark=matchMedia('(prefers-color-scheme: dark)').matche
  return {version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'}},layers:[{id:'osm',type:'raster',source:'osm'}]}}
 function initMap(){if(!window.maplibregl){pinsEl.innerHTML='<p style="position:absolute;top:45%;width:100%;text-align:center" class="mute">Karte konnte nicht geladen werden. Bist du offline?</p>';return}
  map=new maplibregl.Map({container:'map',style:styleFor(),center:[13.9,50.6],zoom:6,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
- map.touchZoomRotate.disableRotation();map.on('move',req);map.on('load',()=>{fit(D.places);req()});
+ map.touchZoomRotate.disableRotation();map.on('move',req);
+ map.on('click',e=>{if(lpFired){lpFired=false;return}if($('#v-karte').classList.contains('picking'))return;
+  const fs=map.queryRenderedFeatures([[e.point.x-10,e.point.y-10],[e.point.x+10,e.point.y+10]]).filter(f=>f.properties&&f.properties.name&&/poi|place|aerodrome/i.test(f.sourceLayer||''));
+  const f=fs.find(f=>/poi/i.test(f.sourceLayer))||fs[0];if(!f)return;const g=f.geometry&&f.geometry.type==='Point'?f.geometry.coordinates:[e.lngLat.lng,e.lngLat.lat];
+  if(f.sourceLayer==='place'&&/city|town|village|suburb|quarter/.test(f.properties.class||''))return openCity(g[1],g[0],f.properties['name:de']||f.properties.name);
+  openSpot({lat:g[1],lon:g[0],name:f.properties['name:de']||f.properties.name,kind:f.properties.class||f.properties.subclass||''})});
+ const cc=map.getCanvasContainer();let lpT=0,lpP=null;
+ cc.addEventListener('touchstart',e=>{if(e.touches.length!==1)return clearTimeout(lpT);const t=e.touches[0],r=cc.getBoundingClientRect();lpP=[t.clientX-r.left,t.clientY-r.top,t.clientX,t.clientY];clearTimeout(lpT);lpT=setTimeout(()=>{lpFired=true;longPress(lpP)},550)},{passive:true});
+ cc.addEventListener('touchmove',e=>{const t=e.touches[0];if(lpP&&Math.hypot(t.clientX-lpP[2],t.clientY-lpP[3])>8)clearTimeout(lpT)},{passive:true});
+ cc.addEventListener('touchend',()=>clearTimeout(lpT));map.on('contextmenu',e=>longPress([e.point.x,e.point.y]));map.on('load',()=>{fit(D.places);req()});
  map.on('error',e=>{const m=String(e.error&&(e.error.status||e.error.message)||'');if(CFG.MAPTILER_KEY&&!mtFail&&/40[13]/.test(m)){mtFail=true;toast('MapTiler-Schlüssel funktioniert nicht, zeige OpenStreetMap');map.setStyle(styleFor())}})}
-let filt={k:'all'},query='';
+let filt={k:'all'},query='',lpFired=false,lpMark=null;
+function longPress(p){if(!map||$('#v-karte').classList.contains('picking'))return;const ll=map.unproject([p[0],p[1]]);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}
+ if(!lpMark){const e=document.createElement('div');e.style.cssText='width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--rose);border:3px solid #fff;box-shadow:0 3px 10px #0005';lpMark=new maplibregl.Marker({element:e,anchor:'bottom'})}
+ lpMark.setLngLat([ll.lng,ll.lat]).addTo(map);openSpot({lat:ll.lat,lon:ll.lng,dropped:true})}
 function visible(){const q=query.toLowerCase();return D.places.filter(p=>{
  if(filt.k==='done'&&!p.visits.length)return false;if(filt.k==='wish'&&p.visits.length)return false;
  if(filt.k==='list'&&!p.lists.includes(filt.id))return false;if(filt.k==='person'&&!p.visits.some(v=>v.p.includes(filt.id)))return false;
  return !q||(p.name+' '+p.tags.join(' ')+' '+p.notes).toLowerCase().includes(q)})}
 let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-function draw(){raf=0;if(!map)return;const W=pinsEl.clientWidth,H=pinsEl.clientHeight,z=map.getZoom();
+function hint(){const h=$('#mhint'),vis=visible().length;
+ if(!D.places.length){h.innerHTML='<p><b>Noch keine Orte gespeichert.</b><br>Tippe auf „+“, suche oben nach einem Ort oder halte lange auf die Karte.</p><button class="btn ghost" id="mhs">Beispieldaten ansehen</button>';h.hidden=false;$('#mhs').onclick=()=>{h.hidden=true;loadSample()}}
+ else if(!vis){h.innerHTML='<p>Keiner deiner Orte passt zum gewählten Filter.</p><button class="btn ghost" id="mhr">Alle Orte zeigen</button>';h.hidden=false;$('#mhr').onclick=()=>{filt={k:'all'};query='';renderChips();fit(D.places);req()}}
+ else h.hidden=true}
+function draw(){raf=0;if(!map)return;hint();const W=pinsEl.clientWidth,H=pinsEl.clientHeight,z=map.getZoom();
  const pts=visible().map(p=>{const q=map.project([p.lon,p.lat]);return{p,x:q.x,y:q.y}}).sort((a,b)=>(b.p.photos.length?1:0)-(a.p.photos.length?1:0)||(b.p.visits[0]?.d||'').localeCompare(a.p.visits[0]?.d||''));
  const cl=[];for(const q of pts){const c=cl.find(c=>Math.hypot(c.x-q.x,c.y-q.y)<56);c?c.m.push(q.p):cl.push({x:q.x,y:q.y,m:[q.p]})}
  const shown=cl.filter(c=>c.x>-60&&c.x<W+60&&c.y>-60&&c.y<H+60);
@@ -376,7 +404,26 @@ let meMarker=null;
 $('#zme').onclick=()=>{if(!navigator.geolocation)return toast('Standort ist hier nicht verfügbar');navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.longitude,p.coords.latitude];
  if(!meMarker){const e=document.createElement('div');e.style.cssText='width:18px;height:18px;border-radius:50%;background:#2a7bf6;border:3px solid #fff;box-shadow:0 0 0 6px #2a7bf633';meMarker=new maplibregl.Marker({element:e})}
  meMarker.setLngLat(c).addTo(map);map.flyTo({center:c,zoom:Math.max(map.getZoom(),14)})},()=>toast('Standort nicht freigegeben'),{enableHighAccuracy:true,timeout:10000})};
-$('#q').oninput=e=>{query=e.target.value;req()};
+let qT=0,qSeq=0;
+$('#q').oninput=e=>{const v=e.target.value.trim(),box=$('#qres');clearTimeout(qT);if(!v){box.hidden=true;return}
+ const gm=v.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||v.match(/[?&](?:q|query|ll|daddr)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/)||v.match(/^(-?\d{1,2}\.\d{3,}),\s*(-?\d{1,3}\.\d{3,})$/);
+ const nm=decodeURIComponent((v.match(/\/maps\/place\/([^/@]+)/)||[])[1]||'').replace(/\+/g,' ');
+ const lc=v.toLowerCase(),mine=D.places.filter(p=>(p.name+' '+p.tags.join(' ')+' '+p.notes).toLowerCase().includes(lc)).slice(0,5);
+ const head=(gm?`<div class="h">Aus dem Link</div><button data-gm="1"><span class="ic">📍</span><span><b>${esc(nm||'Ort aus Google Maps')}</b><br><span class="mute small">${(+gm[1]).toFixed(5)}, ${(+gm[2]).toFixed(5)}</span></span></button>`:'')+
+  (mine.length?`<div class="h">Meine Orte</div>${mine.map(p=>`<button data-mp="${p.id}">${thumb(p)}<span><b>${esc(p.name)}</b><br><span class="mute small">${p.visits.length?p.visits.length+'× besucht':'Wunschliste'}</span></span></button>`).join('')}`:'');
+ box.innerHTML=head+(gm||v.length<3?'':'<div class="h">Auf der Karte</div><div class="mute small" style="padding:4px 10px 10px">Suche …</div>');box.hidden=!box.innerHTML;bindQ();
+ if(gm||v.length<3)return;const my=++qSeq;
+ qT=setTimeout(async()=>{try{const c=map?map.getCenter():{lat:51,lng:13.7};
+  const r=await(await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q:v,format:'jsonv2',limit:7,'accept-language':'de',addressdetails:1,viewbox:`${c.lng-1.5},${c.lat+1},${c.lng+1.5},${c.lat-1}`}))).json();if(my!==qSeq)return;
+  box.innerHTML=head+`<div class="h">Auf der Karte</div>`+(r.map((x,i)=>`<button data-nr="${i}"><span class="ic">${x.category==='amenity'&&/cafe/.test(x.type)?'☕':x.category==='amenity'&&/restaurant|fast_food/.test(x.type)?'🍽':x.category==='tourism'?'★':x.addresstype==='city'||x.addresstype==='town'||x.addresstype==='village'?'🏙':'📍'}</span><span><b>${esc(x.name||x.display_name.split(',')[0])}</b><br><span class="mute small">${esc(x.display_name.split(',').slice(1,4).join(','))}</span></span></button>`).join('')||'<div class="mute small" style="padding:4px 10px 10px">Nichts gefunden</div>');
+  box.hidden=false;bindQ(r)}catch(err){}},450);
+ function bindQ(r){box.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{endQ();const p=place(b.dataset.mp);map&&map.jumpTo({center:[p.lon,p.lat],zoom:15});openPlace(p.id)});
+  const g=box.querySelector('[data-gm]');if(g)g.onclick=()=>{endQ();const la=+gm[1],lo=+gm[2];map&&map.jumpTo({center:[lo,la],zoom:16});openSpot({lat:la,lon:lo,name:nm})};
+  box.querySelectorAll('[data-nr]').forEach(b=>b.onclick=()=>{endQ();const x=r[+b.dataset.nr],la=+x.lat,lo=+x.lon,big=['city','town','village','county','state','country','municipality'].includes(x.addresstype);
+   map&&map.flyTo({center:[lo,la],zoom:big?12:17});big?openCity(la,lo):openSpot({lat:la,lon:lo,name:x.name||x.display_name.split(',')[0],osm:x})})}};
+const endQ=()=>{$('#qres').hidden=true;$('#q').value='';$('#q').blur()};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#qres')&&e.target.id!=='q')$('#qres').hidden=true});
+$('#zinfo').onclick=()=>{const c=map?map.getCenter():{lat:51,lng:13.7};openCity(c.lat,c.lng)};
 function renderChips(){const c=[['all','Alle'],['done','Besucht'],['wish','Wunschliste'],...D.lists.map(l=>['list',l.name,l.id]),...D.people.map(p=>['person',p.name,p.id])];
  $('#fchips').innerHTML=c.map(([k,n,id])=>`<button class="chip${filt.k===k&&(filt.id||'')===(id||'')?' on':''}" data-k="${k}" data-id="${id||''}">${k==='person'?'👤 ':''}${esc(n)}</button>`).join('');
  $('#fchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{filt={k:b.dataset.k,id:b.dataset.id||undefined};renderChips();fit(visible());req()})}
@@ -404,12 +451,12 @@ function openPlace(id){const p=place(id);if(!p)return;sortV(p);const v=p.visits,
  <div class="lab">Besuche</div>
  ${v.map((x,i)=>`<div class="vis"><span class="t"><b>${fmt(x.d)}</b> <span class="mute small">${ago(x.d)}</span><br><span class="mute small">${x.p.length?'mit '+x.p.map(P).filter(Boolean).map(q=>esc(q.name)).join(', '):'allein'}${x.n?' · '+esc(x.n):''}</span></span>${avs(x.p)}<button class="del" data-dv="${i}" aria-label="Besuch löschen">✕</button></div>`).join('')||'<p class="mute small">Noch keine Besuche eingetragen.</p>'}
  <div id="nv"></div>
- <div class="acts"><button class="btn" data-addv>+ Besuch eintragen</button><button class="btn ghost" data-map>Auf Karte zeigen</button><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" href="https://maps.apple.com/?ll=${p.lat},${p.lon}&q=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">Apple Karten</a><button class="btn ghost" data-del>Ort löschen</button></div>`);
+ <div class="acts"><button class="btn" data-addv>+ Besuch eintragen</button><button class="btn ghost" data-map>Auf Karte zeigen</button><a class="btn ghost" href="${p.gmaps&&/^https:\/\/(www\.)?google\./.test(p.gmaps)?esc(p.gmaps):`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name)}%20${p.lat},${p.lon}`}" target="_blank" rel="noopener">Google Maps</a><button class="btn ghost" data-city>Infos zur Gegend</button><a class="btn ghost" href="https://maps.apple.com/?ll=${p.lat},${p.lon}&q=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">Apple Karten</a><button class="btn ghost" data-del>Ort löschen</button></div>`);
  const q=s=>sheet.querySelector(s);
  q('[data-x]').onclick=close;q('[data-edit]').onclick=()=>openForm(p);
  q('[data-map]').onclick=()=>{close();filt={k:'all'};renderChips();show('karte');map&&map.jumpTo({center:[p.lon,p.lat],zoom:15})};
  sheet.querySelectorAll('[data-list]').forEach(b=>b.onclick=()=>{close();show('listen');openList(b.dataset.list)});
- if(q('#wib'))q('#wib').onclick=()=>wikiInfo(p,q('#winfo'));
+ if(q('#wib'))q('#wib').onclick=()=>wikiInfo(p,q('#winfo'));q('[data-city]').onclick=()=>openCity(p.lat,p.lon);
  sheet.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{close();seg='p';openP=b.dataset.person;show('listen')});
  if(window.maplibregl){try{const e=document.createElement('div');e.style.cssText='width:22px;height:22px;border-radius:50%;background:var(--rose);border:3px solid #fff;box-shadow:0 2px 8px #0005';
   miniMap=new maplibregl.Map({container:q('#mini'),style:styleFor(),center:[p.lon,p.lat],zoom:14,interactive:false,attributionControl:false});new maplibregl.Marker({element:e}).setLngLat([p.lon,p.lat]).addTo(miniMap)}catch(err){}}
@@ -469,6 +516,89 @@ $('#psq').oninput=e=>{clearTimeout(psqT);const v=e.target.value.trim();if(v.leng
  const r=await(await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q:v,format:'jsonv2',limit:6,'accept-language':'de',viewbox:`${c.lng-1},${c.lat+1},${c.lng+1},${c.lat-1}`}))).json();
  $('#psr').innerHTML=r.map((x,i)=>`<button data-r="${i}"><b>${esc(x.name||x.display_name.split(',')[0])}</b><br><span class="mute">${esc(x.display_name.split(',').slice(1,4).join(','))}</span></button>`).join('')||'<span class="mute small">Nichts gefunden</span>';
  $('#psr').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const x=r[+b.dataset.r];pickName=x.name||x.display_name.split(',')[0];map&&map.jumpTo({center:[+x.lon,+x.lat],zoom:17});$('#psr').innerHTML='';$('#psq').value=pickName})}catch(err){$('#psr').innerHTML='<span class="mute small">Suche gerade nicht möglich</span>'}},450)};
+
+/* ================= Ortsinfo (antippen / lange drücken) ================= */
+const WX={0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',61:'🌧',63:'🌧',65:'🌧',66:'🌧',67:'🌧',71:'🌨',73:'🌨',75:'❄️',77:'🌨',80:'🌦',81:'🌧',82:'⛈',85:'🌨',86:'❄️',95:'⛈',96:'⛈',99:'⛈'};
+const getJ=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw new Error(r.status);return r.json()};
+const KIND={cafe:'Café',restaurant:'Restaurant',fast_food:'Imbiss',bar:'Bar',pub:'Kneipe',museum:'Museum',attraction:'Sehenswürdigkeit',viewpoint:'Aussichtspunkt',park:'Park',church:'Kirche',place_of_worship:'Kirche',castle:'Burg / Schloss',monument:'Denkmal',memorial:'Gedenkstätte',hotel:'Hotel',shop:'Geschäft',bakery:'Bäckerei',ice_cream:'Eiscafé',theatre:'Theater',cinema:'Kino',zoo:'Zoo',artwork:'Kunstwerk',gallery:'Galerie',library:'Bibliothek',station:'Bahnhof'};
+const catFor=k=>/cafe|ice_cream|bakery/.test(k)?'cafe':/restaurant|fast_food|bar|pub|food/.test(k)?'essen':/park|garden|nature|wood|viewpoint|peak/.test(k)?'natur':/museum|gallery/.test(k)?'museum':'sehens';
+function openSpot(o){const sv=D.places.find(p=>near(p,o,40)&&(!o.name||p.name.toLowerCase().slice(0,5)===o.name.toLowerCase().slice(0,5)));if(sv&&!o.dropped)return openPlace(sv.id);
+ const st={name:o.name||'',addr:'',kind:KIND[o.kind]||'',hours:'',web:'',phone:'',img:'',text:'',wurl:'',cat:catFor(o.kind||'')};
+ const render=()=>{openSheet(`<div class="shead"><span class="chip">${o.dropped?'📍 Markierter Ort':'📍 Ort'}</span><button class="x" data-x aria-label="Schließen">✕</button></div>
+  ${st.img?`<div class="gal"><img src="${esc(st.img)}" alt=""></div>`:''}<h2>${esc(st.name||'Ort wird gesucht …')}</h2>
+  <p class="mute" style="margin:6px 0">${esc([st.kind,st.addr].filter(Boolean).join(' · '))}</p>
+  ${st.text?`<p>${esc(st.text)}</p>${st.wurl?`<a class="small" href="${esc(st.wurl)}" target="_blank" rel="noopener">Weiterlesen bei Wikipedia</a>`:''}`:''}
+  ${st.hours?`<div class="lab">Öffnungszeiten</div><p style="margin:0">${esc(st.hours)}</p>`:''}
+  ${sv?`<div class="box">In der Nähe hast du schon <b>${esc(sv.name)}</b> gespeichert. <button class="chip" id="spv">Öffnen</button></div>`:''}
+  <div class="acts"><button class="btn" id="spw">☆ Auf Wunschliste</button><button class="btn ghost" id="sps">Speichern …</button></div>
+  <div class="acts"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(st.name?st.name+' '+st.addr:o.lat+','+o.lon)}" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" href="https://maps.apple.com/?daddr=${o.lat},${o.lon}" target="_blank" rel="noopener">Route</a>${st.web&&/^https?:/.test(st.web)?`<a class="btn ghost" href="${esc(st.web)}" target="_blank" rel="noopener">Website</a>`:''}${st.phone?`<a class="btn ghost" href="tel:${esc(st.phone.replace(/\s/g,''))}">Anrufen</a>`:''}</div>
+  <button class="btn ghost" id="spc" style="width:100%">🏙 Infos zur Stadt und Gegend</button>
+  <p class="mute small">Daten: OpenStreetMap-Mitwirkende${st.wurl?', Wikipedia':''}</p>`);
+  const q=x=>sheet.querySelector(x);q('[data-x]').onclick=close;if(q('#spv'))q('#spv').onclick=()=>openPlace(sv.id);
+  q('#spc').onclick=()=>openCity(o.lat,o.lon);
+  const pre=async()=>{const r={name:st.name||'Neuer Ort',cat:st.cat,notes:[st.kind,st.addr].filter(Boolean).join(' · '),photos:[]};if(st.img){try{const id=await addPhoto(await(await fetch(st.img)).blob());if(id)r.photos=[id]}catch(e){}}return r};
+  q('#spw').onclick=async()=>{q('#spw').textContent='…';const r=await pre();const wl=D.lists.find(l=>/wunsch/i.test(l.name));D.places.push({id:uid(),lat:o.lat,lon:o.lon,tags:[],lists:wl?[wl.id]:[],visits:[],...r});save();refresh();close();lpMark&&lpMark.remove();toast('Auf der Wunschliste gespeichert')};
+  q('#sps').onclick=async()=>{q('#sps').textContent='…';const r=await pre();lpMark&&lpMark.remove();openForm(null,{lat:o.lat,lon:o.lon},r)}};
+ render();
+ (async()=>{try{const x=o.osm&&o.osm.extratags?o.osm:await getJ('https://nominatim.openstreetmap.org/reverse?'+new URLSearchParams({lat:o.lat,lon:o.lon,format:'jsonv2',zoom:o.dropped?18:18,addressdetails:1,extratags:1,namedetails:1,'accept-language':'de'}));
+   const a=x.address||{},t=x.extratags||{};if(!st.name)st.name=x.name||[a.road,a.house_number].filter(Boolean).join(' ')||x.display_name.split(',')[0];
+   st.addr=[[a.road,a.house_number].filter(Boolean).join(' '),a.city||a.town||a.village||a.suburb].filter(Boolean).join(', ');if(!st.kind)st.kind=KIND[x.type]||'';if(!o.kind)st.cat=catFor(x.type||'');
+   st.hours=t.opening_hours||'';st.web=t.website||t['contact:website']||'';st.phone=t.phone||t['contact:phone']||'';
+   let w=null;if(t.wikipedia){const[lang,title]=t.wikipedia.split(':');if(lang==='de')w=await getJ('https://de.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title)).catch(()=>null)}
+   if(!w&&st.name){const j=await getJ('https://de.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',list:'geosearch',gscoord:o.lat+'|'+o.lon,gsradius:250,gslimit:10,format:'json',origin:'*'})).catch(()=>null);
+    const k=st.name.toLowerCase().split(/[\s,]+/)[0],hit=j&&j.query.geosearch.find(g=>g.title.toLowerCase().includes(k));if(hit)w=await getJ('https://de.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(hit.title)).catch(()=>null)}
+   if(w){st.text=w.extract||'';st.img=w.thumbnail?w.thumbnail.source:'';st.wurl=w.content_urls&&w.content_urls.mobile?w.content_urls.mobile.page:''}
+   if(sheet.classList.contains('on'))render()}catch(e){if(!st.name){st.name='Markierter Ort';render()}}})()}
+async function openCity(lat,lon,hintName){openSheet(`<div class="shead"><h2>${esc(hintName||'Gegend')}</h2><button class="x" data-x aria-label="Schließen">✕</button></div><p class="mute">Lade Infos …</p>`);sheet.querySelector('[data-x]').onclick=close;
+ let city=hintName||'',cc='',country='',a={};
+ try{const x=await getJ('https://nominatim.openstreetmap.org/reverse?'+new URLSearchParams({lat,lon,format:'jsonv2',zoom:10,addressdetails:1,'accept-language':'de'}));a=x.address||{};city=hintName||a.city||a.town||a.village||a.municipality||a.county||x.name||'';cc=(a.country_code||'').toUpperCase();country=a.country||''}catch(e){}
+ const yr=now.getFullYear();
+ const [wiki,wx,clim,ct,hol,sights]=await Promise.all([
+  city?getJ('https://de.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(city)).catch(()=>null):null,
+  getJ('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:lat,longitude:lon,current:'temperature_2m,weather_code',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise,sunset',timezone:'auto',forecast_days:5})).catch(()=>null),
+  getJ('https://archive-api.open-meteo.com/v1/archive?'+new URLSearchParams({latitude:lat.toFixed(2),longitude:lon.toFixed(2),start_date:(yr-6)+'-01-01',end_date:(yr-1)+'-12-31',daily:'temperature_2m_max,precipitation_sum',timezone:'auto'})).catch(()=>null),
+  cc?getJ(`https://restcountries.com/v3.1/alpha/${cc}?fields=name,translations,currencies,languages,flag,capital,region,timezones,car`).catch(()=>null):null,
+  cc?getJ(`https://date.nager.at/api/v3/NextPublicHolidays/${cc}`).catch(()=>null):null,
+  getJ('https://de.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',generator:'geosearch',ggscoord:lat+'|'+lon,ggsradius:10000,ggslimit:14,prop:'pageimages|description|coordinates',piprop:'thumbnail',pithumbsize:400,format:'json',origin:'*'})).catch(()=>null)]);
+ const sec=[];
+ if(wiki&&wiki.extract)sec.push(['ueber','Überblick',`${wiki.thumbnail?`<img src="${esc(wiki.thumbnail.source)}" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:16px;margin-bottom:8px">`:''}<p style="margin:0 0 6px">${esc(wiki.extract)}</p>${wiki.content_urls?`<a class="small" href="${esc(wiki.content_urls.mobile.page)}" target="_blank" rel="noopener">Mehr bei Wikipedia</a>`:''}`]);
+ if(wx&&wx.daily){const d=wx.daily,days=['So','Mo','Di','Mi','Do','Fr','Sa'];
+  sec.push(['wetter','Wetter',`<p style="margin:0 0 8px"><b style="font-size:28px">${Math.round(wx.current.temperature_2m)}°</b> ${WX[wx.current.weather_code]||''} <span class="mute small">jetzt</span></p><div class="wx">${d.time.map((t,i)=>{const dt=new Date(t+'T12:00');return `<div><span class="small">${i?days[dt.getDay()]:'Heute'}</span><i>${WX[d.weather_code[i]]||'·'}</i><b>${Math.round(d.temperature_2m_max[i])}°</b><br><span class="small mute">${Math.round(d.temperature_2m_min[i])}°</span></div>`}).join('')}</div><p class="small mute" style="margin:8px 0 0">Sonnenaufgang ${d.sunrise[0].slice(11)} · Sonnenuntergang ${d.sunset[0].slice(11)} · Daten: Open-Meteo</p>`])}
+ if(clim&&clim.daily){const t=Array(12).fill(0),p=Array(12).fill(0),n=Array(12).fill(0),yrs=new Set();clim.daily.time.forEach((x,i)=>{const m=+x.slice(5,7)-1;yrs.add(x.slice(0,4));if(clim.daily.temperature_2m_max[i]!=null){t[m]+=clim.daily.temperature_2m_max[i];n[m]++}p[m]+=clim.daily.precipitation_sum[i]||0});
+  const ny=yrs.size||1,M=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],T=t.map((v,i)=>v/(n[i]||1)),P=p.map(v=>v/ny);
+  const sc=i=>{const tt=T[i];return tt>=18&&tt<=27&&P[i]<90?'good':tt>=12&&tt<=30?'ok':'bad'};const best=M.filter((m,i)=>sc(i)==='good');
+  sec.push(['zeit','Beste Reisezeit',`${best.length?`<p style="margin:0 0 8px">Am angenehmsten: <b>${best.join(', ')}</b></p>`:''}<div class="clim">${M.map((m,i)=>`<div class="${sc(i)}${i===now.getMonth()?' now':''}"><span class="small">${m}</span><b>${Math.round(T[i])}°</b><span class="small mute">${Math.round(P[i])} mm</span></div>`).join('')}</div><p class="small mute" style="margin:8px 0 0">Durchschnittliche Tageshöchsttemperatur und Regen pro Monat, ${[...yrs][0]}–${[...yrs].pop()} · Daten: Open-Meteo</p>`])}
+ if(sights&&sights.query){const ps=Object.values(sights.query.pages).sort((a,b)=>(a.index||0)-(b.index||0)).filter(x=>x.coordinates);
+  if(ps.length)sec.push(['sehen','Sehenswertes',`<div class="cardrow">${ps.map((x,i)=>`<button class="dc" data-sg="${i}"><span class="im">${x.thumbnail?`<img src="${esc(x.thumbnail.source)}" alt="" loading="lazy">`:'★'}</span><span class="tx"><b>${esc(x.title)}</b><span>${esc(x.description||'')}</span></span></button>`).join('')}</div>`]);sights._ps=ps}
+ if(hol&&hol.length)sec.push(['feier','Feiertage',hol.slice(0,6).map(h=>{const[y,m,d]=h.date.split('-');return `<div class="hol"><span class="d">${MON[m-1].slice(0,3)}<b>${+d}</b></span><span><b>${esc(h.localName)}</b>${h.localName!==h.name?`<br><span class="small mute">${esc(h.name)}</span>`:''}</span></div>`}).join('')+'<p class="small mute">Gesetzliche Feiertage, an denen Geschäfte oft geschlossen sind · Daten: Nager.Date</p>']);
+ if(ct){const cur=Object.entries(ct.currencies||{}).map(([k,v])=>k+' '+(v.symbol||'')).join(', '),lang=Object.entries(ct.languages||{}).map(([k,v])=>{try{return new Intl.DisplayNames(['de'],{type:'language'}).of(k)||v}catch(e){return v}}).join(', ');
+  sec.push(['land','Länderfakten',`<p style="margin:0 0 8px;font-size:18px">${ct.flag||''} <b>${esc(ct.translations&&ct.translations.deu?ct.translations.deu.common:ct.name.common)}</b></p><div class="facts"><div><span>Währung</span><b>${esc(cur)}</b></div><div><span>Sprachen</span><b>${esc(lang)}</b></div>${ct.region==='Europe'?'<div><span>Notruf</span><b>112</b></div>':''}${ct.car&&ct.car.side?`<div><span>Verkehr</span><b>${ct.car.side==='right'?'Rechtsverkehr':'Linksverkehr'}</b></div>`:''}</div>`])}
+ if(!sec.length){sheet.innerHTML='';openSheet(`<div class="shead"><h2>${esc(city||'Gegend')}</h2><button class="x" data-x aria-label="Schließen">✕</button></div><p class="mute">Infos konnten nicht geladen werden. Bist du online?</p>`);sheet.querySelector('[data-x]').onclick=close;return}
+ const mine=D.places.filter(p=>near(p,{lat,lon},15000));
+ openSheet(`<div class="shead"><div><h2>${esc(city||'Gegend')}</h2><span class="mute">${esc(country)}</span></div><button class="x" data-x aria-label="Schließen">✕</button></div>
+  ${mine.length?`<p class="mute" style="margin:0 0 8px">Du hast hier ${n(mine.length,'Ort','Orte')} gespeichert.</p>`:''}
+  <div class="secnav">${sec.map(([id,t])=>`<button class="chip" data-j="${id}">${t}</button>`).join('')}</div>
+  ${sec.map(([id,t,h])=>`<div class="lab" id="cs_${id}" style="font-size:19px;color:var(--ink);font-family:Fraunces,serif;margin-top:22px">${t}</div>${h}`).join('')}`);
+ const q=x=>sheet.querySelector(x);q('[data-x]').onclick=close;sheet.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const el=q('#cs_'+b.dataset.j);sheet.scrollTo({top:el.offsetTop-60,behavior:'smooth'})});
+ sheet.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{const x=sights._ps[+b.dataset.sg];map&&map.flyTo({center:[x.coordinates[0].lon,x.coordinates[0].lat],zoom:16});openSpot({lat:x.coordinates[0].lat,lon:x.coordinates[0].lon,name:x.title,kind:'attraction'})})}
+
+/* ================= Google-Maps-Import (Google Takeout) ================= */
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';if(r.some(x=>x))rows.push(r);r=[]}else f+=c}r.push(f);if(r.some(x=>x))rows.push(r);return rows}
+async function importGoogle(files,out){let folder=D.folders.find(f=>f.name==='Google Maps');if(!folder){folder={id:uid(),name:'Google Maps'};D.folders.push(folder)}let added=0,skipped=[];
+ for(const file of files){const txt=await file.text(),base=file.name.replace(/\.(csv|json|geojson)$/i,'');const list={id:uid(),name:base,f:folder.id};D.lists.push(list);
+  const add=(name,lat,lon,notes,url)=>{if(D.places.some(p=>near(p,{lat,lon},30)&&p.name===name)){const p=D.places.find(p=>near(p,{lat,lon},30)&&p.name===name);if(!p.lists.includes(list.id))p.lists.push(list.id);return}
+   D.places.push({id:uid(),name,lat,lon,cat:'sehens',photos:[],tags:[],lists:[list.id],notes:notes||'',visits:[],gmaps:url||''});added++};
+  if(/\.(json|geojson)$/i.test(file.name)){const j=JSON.parse(txt);for(const f of(j.features||[])){const c=f.geometry&&f.geometry.coordinates,pr=f.properties||{},loc=pr.location||{};
+    const name=loc.name||pr.Title||pr.name||'Gespeicherter Ort';let lat=c&&c[1],lon=c&&c[0];
+    if((!lat&&!lon)&&pr.google_maps_url){const m=pr.google_maps_url.match(/q=(-?\d+\.\d+),(-?\d+\.\d+)/);if(m){lat=+m[1];lon=+m[2]}}
+    if(lat||lon)add(name,lat,lon,[loc.address,pr.Comment].filter(Boolean).join(' · '),pr.google_maps_url);else skipped.push(name)}}
+  else{const rows=parseCSV(txt),h=rows.shift().map(x=>x.trim().toLowerCase()),ti=h.indexOf('title'),ni=h.indexOf('note'),ui=h.indexOf('url');
+   for(let i=0;i<rows.length;i++){const r=rows[i],name=(r[ti]||'').trim(),url=r[ui]||'';if(!name)continue;out.textContent=`„${base}“: suche ${i+1} von ${rows.length} …`;
+    let m=url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||url.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if(!m){try{const c=map?map.getCenter():{lat:51,lng:13.7};const x=await getJ('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q:name,format:'jsonv2',limit:1,'accept-language':'de'}));if(x[0])m=[0,x[0].lat,x[0].lon];await new Promise(r=>setTimeout(r,1100))}catch(e){}}
+    if(m)add(name,+m[1],+m[2],r[ni]||'',url);else skipped.push(name)}}}
+ save();refresh();fit(D.places);
+ out.innerHTML=`<b>${added} Orte importiert</b> in den Ordner „Google Maps“.${skipped.length?`<br>Nicht gefunden (${skipped.length}): ${esc(skipped.slice(0,12).join(', '))}${skipped.length>12?' …':''}`:''}`}
 
 /* ================= Formular ================= */
 let pickCb=null;
@@ -647,11 +777,12 @@ function settings(){openSheet(`<div class="shead"><h2>Einstellungen</h2><button 
   <label for="ms">Kartenstil</label><select id="ms">${[['streets-v2','Straßen'],['hybrid','Satellit'],['outdoor-v2','Outdoor'],['dataviz','Schlicht']].map(([v,t])=>`<option value="${v}"${CFG.MAP_STYLE===v?' selected':''}>${t}</option>`).join('')}</select>
   <label for="oc">OneDrive-Client-ID</label><input id="oc" value="${esc(CFG.ONEDRIVE_CLIENT_ID)}" placeholder="aus der App-Registrierung" autocomplete="off">
   <div class="acts"><button class="btn ghost" id="cs">Übernehmen</button></div></div>
+ <div class="box"><h3>Aus Google Maps importieren</h3><p class="mute small" style="margin:0 0 10px">Hol dir deine gespeicherten Listen über <a href="https://takeout.google.com" target="_blank" rel="noopener">Google Takeout</a> (nur „Gespeichert“ bzw. „Maps (Meine Orte)“ auswählen), entpacke die Datei und wähle hier die CSV- oder JSON-Dateien aus. Jede Datei wird eine Liste im Ordner „Google Maps“.</p><label class="btn ghost" style="margin:0">Dateien wählen<input type="file" accept=".csv,.json,.geojson,text/csv,application/json" multiple id="gimp" hidden></label><p class="small" id="gio"></p></div>
  <div class="box"><h3>Daten</h3><p class="mute small" style="margin:0 0 10px">${n(D.places.length,'Ort','Orte')}, ${n(D.lists.length,'Liste','Listen')}, ${n(D.people.length,'Person','Personen')}.</p><div class="wrap"><button class="btn ghost" id="smp">Beispieldaten hinzufügen</button></div></div>`);
  const q=s=>sheet.querySelector(s);q('[data-x]').onclick=close;
  q('#bk1').onclick=()=>backup(q('#bko'));q('#bk2').onchange=e=>{const f=e.target.files[0];if(f)restore(f,q('#bko'))};
  q('#cs').onclick=()=>{const mk=q('#mk').value.trim(),oc=q('#oc').value.trim(),ms=q('#ms').value;const mapCh=mk!==CFG.MAPTILER_KEY||ms!==CFG.MAP_STYLE;mtFail=false;saveCfg({MAPTILER_KEY:mk,ONEDRIVE_CLIENT_ID:oc,MAP_STYLE:ms});if(mapCh&&map)map.setStyle(styleFor());settings()};
- q('#smp').onclick=()=>{close();loadSample()}}
+ q('#smp').onclick=()=>{close();loadSample()};q('#gimp').onchange=e=>{const fs=[...e.target.files];if(fs.length)importGoogle(fs,q('#gio')).catch(err=>{q('#gio').textContent='Import fehlgeschlagen: '+err.message})}}
 sheet.addEventListener('click',e=>{const b=e.target.closest('[data-cl]');if(!b)return;const a=b.dataset.cl;
  if(a==='in')login();if(a==='sync')sync();if(a==='out'){localStorage.removeItem('oj-cloud');auth=null;saveAuth();setCloud('off')}});
 function welcome(){openSheet(`<div class="shead"><h2>Willkommen im Ortsjournal</h2><button class="x" data-x aria-label="Schließen">✕</button></div>
